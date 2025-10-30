@@ -1,36 +1,62 @@
 <html lang="en">
 <head>
-   
-    <title>Javascript</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
 </head>
 <body>
-        <p id="demo"> hello world</p>
-        <p id="demo1"> hello world</p>
-<p id ="result"></p>
+    <p id="demo"></p>
+    <p id="demo1"></p>
+    <p id="detail"></p>
+    <p id="hello"></p>
+    <p id="welcome"></p>
     <script>
-        //activty 1
-        document.write("1st lesson");
-        document.write("<br>javascript is fun");
-        var name="areeba";
-        document.write("<br>my name is"+name);
-        var x=10;
-        var y=20;
-        document.write("<br>sum is"+(x+y));
-        document.write("<br>sub is"+(y-x));
-        document.write("<br>mul is"+(x*y));
-        document.write("<br>div is"+(y/x));
-        document.write("<br>mod is"+(y%x));
-        document.write("<br> the value of x is"+x);
-         document.write("<br> the value of y is" + y);
-         //activite 2
-         document.getElementById("demo").innerHTML="welcome to js";
-            document.getElementById("demo1").innerHTML="welcome to js again";
-            var a=5;
-            var b=10;
-            var c=a+b;
-            document.getElementById("result").innerHTML="the sum of a and b is"+c;
-            </script>
+        class student {
+            constructor(name, year) {
+                this.name = name;
+                this.year = year;
+            }
+            age(){
+                let date = new Date();
+                return date.getFullYear() - this.year;
+            
+            }
+            static hello(){
+                return "hello"
+            }
+            static welcome(){
+                return "welcome"
+            }
+        }
+            student1=new student("codindal", 2020);
+            document. getElementById("demo").innerHTML ="my name is " + student1.name +"my age is " + student1.age();
+        
+            student2 = new student("codindal", 2021);
+            document.getElementById("demo1").innerHTML = "my name is " + student2.name + " and my age is " + student2.age();
 
+            class car {
+                constructor(brand) {
+                    this.carbrand = brand;
+                }
+                present() {
+                    return "I have a " + this.carbrand;
+                }
+            }
+            class model extends car {
+                constructor(brand, mode) {
+                    super(brand);
+                    this.model = mode;
+                }
+                show() {
+                    return this.present() + ", it is a " + this.model;
+                }
+            }
+            let mycar = new model("honda", "civic");
+            document.getElementById("detail").innerHTML =mycar.show();
+            document.getElementById("hello").innerHTML = student.hello();
+            document.getElementById("welcome").innerHTML = student.welcome();
+        
+        </script>
     
 </body>
 </html>
